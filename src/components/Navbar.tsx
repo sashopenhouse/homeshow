@@ -21,7 +21,7 @@ const navigation: NavItem[] = [
     label: "Attendees",
     children: [
       { href: "/attendees", label: "Ticket & Schedule Info" },
-      { href: "https://kesslerpromotionsinc.ticketspice.com/2026-home-show-nexus-center-admission", label: "Buy Tickets" },
+      { href: "https://kesslerpromotionsinc.ticketspice.com/2027-home-show-nexus-center-admission", label: "Buy Tickets" },
     ],
   },
   {

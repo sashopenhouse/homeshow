@@ -139,7 +139,7 @@ export default function HomePage() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="https://kesslerpromotionsinc.ticketspice.com/2026-home-show-nexus-center-admission"
+                href="https://kesslerpromotionsinc.ticketspice.com/2027-home-show-nexus-center-admission"
                 target="_blank"
                 rel="noopener noreferrer"
                 id="hero-buy-tickets"

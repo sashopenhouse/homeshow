@@ -164,7 +164,7 @@ export default function AttendeesPage() {
               </ul>
 
               <a
-                href="https://kesslerpromotionsinc.ticketspice.com/2026-home-show-nexus-center-admission"
+                href="https://kesslerpromotionsinc.ticketspice.com/2027-home-show-nexus-center-admission"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full py-4 rounded-none bg-primary text-primary-foreground font-bold flex items-center justify-center gap-2 hover:bg-primary/90 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-md"
