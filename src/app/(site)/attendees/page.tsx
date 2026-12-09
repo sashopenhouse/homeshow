@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Calendar, Ticket, MapPin, Clock, Users } from "lucide-react";
+import { Calendar, Clock, MapPin, Tag, Ticket, Users } from "lucide-react";
 
 const SHOW_HOURS = [
   { day: "Saturday", date: "April 24, 2027", hours: "9:00 AM – 6:00 PM" },
@@ -12,17 +12,43 @@ const SHOW_HOURS = [
 
 const ADMISSION = [
   { who: "Adults", price: "$10", note: "$8 in advance" },
-  { who: "Seniors (55+), Military, First Responders & Healthcare", price: "$8", note: "" },
+  { who: "Seniors (55+), Military, First Responders & Healthcare", price: "$8", note: "$6 in advance" },
   { who: "Children 16 and under", price: "Free", note: "" },
 ];
+
+// Limited-time code on Kessler's TicketSpice page. That page lists it as
+// "valid thru 12/25" with no year, read here as Dec 25 2026 (expiry stored as
+// the following midnight US Eastern). Confirm the year with Kessler.
+const PROMO = {
+  code: "HSBOGO",
+  label: "Buy one, get one",
+  expiresAt: Date.parse("2026-12-26T05:00:00Z"),
+  expiresLabel: "December 25",
+};
 
 // Same pin as the contact page: Utica University Nexus Center.
 const VENUE_MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2931.2581622383816!2d-75.23439402345521!3d43.10427327113117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d94121e7855555%3A0xc34ccfa9f0a20f92!2sUtica%20University%20Nexus%20Center!5e0!3m2!1sen!2sus!4v1707073235655!5m2!1sen!2sus";
 const VENUE_DIRECTIONS_URL = "https://www.google.com/maps/search/?api=1&query=Utica+University+Nexus+Center+Utica+NY";
 
+// Stable module-scope callbacks for useSyncExternalStore. The promo window does
+// not change mid-session, so there is nothing to subscribe to.
+const subscribeToPromo = () => () => {};
+const getPromoSnapshot = () => Date.now() < PROMO.expiresAt;
+const getPromoServerSnapshot = () => false;
+
 export default function AttendeesPage() {
   const container = useRef<HTMLDivElement>(null);
+
+  // The clock is an external, non-reactive source. Reading it through
+  // useSyncExternalStore keeps the server snapshot (false) and the client
+  // snapshot separate, so the promo expires on its own without a rebuild and
+  // without a hydration mismatch.
+  const promoActive = useSyncExternalStore(
+    subscribeToPromo,
+    getPromoSnapshot,
+    getPromoServerSnapshot
+  );
   useGSAP(
     () => {
       gsap.fromTo(".fade-in-header",
@@ -109,6 +135,10 @@ export default function AttendeesPage() {
                   </li>
                 ))}
               </ul>
+              <p className="text-xs text-muted-foreground mt-3">
+                Advance prices are for tickets bought online. A processing fee is
+                added at checkout. Tickets are valid for either show day.
+              </p>
             </div>
 
             {/* Venue map */}
@@ -162,6 +192,20 @@ export default function AttendeesPage() {
                   <span>Apr 24 - 25, 2027</span>
                 </li>
               </ul>
+
+              {promoActive && (
+                <div className="mb-6 border border-primary/30 bg-primary/10 p-4">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary mb-2">
+                    <Tag size={14} />
+                    {PROMO.label}
+                  </div>
+                  <p className="text-sm text-foreground leading-relaxed">
+                    Use code{" "}
+                    <span className="font-black tracking-wide">{PROMO.code}</span>{" "}
+                    at checkout through {PROMO.expiresLabel}.
+                  </p>
+                </div>
+              )}
 
               <a
                 href="https://kesslerpromotionsinc.ticketspice.com/2027-home-show-nexus-center-admission"
