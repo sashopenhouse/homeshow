@@ -5,8 +5,9 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import Image from "next/image";
-import { Ticket, Building2, Map, ShoppingBag, Smile, Music, Gift, Star } from "lucide-react";
+import { Ticket, Building2, Map, ShoppingBag, Smile, Music, Gift, Star, Tag } from "lucide-react";
 import ContestEntryDialog from "@/components/ContestEntryDialog";
+import { PROMO, TICKETS_URL, usePromoActive } from "@/lib/promo";
 
 const highlights = [
   { icon: ShoppingBag, title: "Shop & Plan", desc: "Explore and meet with hundreds of vendors." },
@@ -26,6 +27,7 @@ export default function HomePage() {
   const container = useRef<HTMLDivElement>(null);
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   const [contestOpen, setContestOpen] = useState(false);
+  const promoActive = usePromoActive();
 
   useEffect(() => {
     const targetDate = new Date("2027-04-24T09:00:00").getTime();
@@ -136,10 +138,29 @@ export default function HomePage() {
               and modern lifestyle — all under one roof.
             </p>
 
+            {/* Limited-time BOGO on admission — hides itself once the code expires. */}
+            {promoActive && (
+              <a
+                href={TICKETS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hero-promo"
+                className="hero-btn inline-flex flex-wrap items-center gap-x-3 gap-y-1 mb-6 px-4 py-2.5 rounded-none bg-white text-black border border-white/40 hover:bg-white/90 transition-colors"
+              >
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-primary">
+                  <Tag size={12} />
+                  {PROMO.label} free
+                </span>
+                <span className="text-sm font-semibold">
+                  Use code <span className="font-black tracking-wide">{PROMO.code}</span> at checkout through {PROMO.expiresLabel}
+                </span>
+              </a>
+            )}
+
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a
-                href="https://kesslerpromotionsinc.ticketspice.com/2027-home-show-nexus-center-admission"
+                href={TICKETS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 id="hero-buy-tickets"
