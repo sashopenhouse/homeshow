@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import Link from "next/link";
 import Image from "next/image";
-import { Ticket, Building2, Map, ShoppingBag, Smile, Music, Gift, Star, Tag } from "lucide-react";
+import { ArrowRight, Ticket, Building2, Map, ShoppingBag, Smile, Music, Gift, Star, Tag } from "lucide-react";
 import ContestEntryDialog from "@/components/ContestEntryDialog";
 import { PROMO, TICKETS_URL, usePromoActive } from "@/lib/promo";
 
@@ -138,21 +138,35 @@ export default function HomePage() {
               and modern lifestyle — all under one roof.
             </p>
 
-            {/* Limited-time BOGO on admission — hides itself once the code expires. */}
+            {/* Limited-time BOGO on admission. Reads as a coupon, not a sentence:
+                kicker carries the deadline, the offer is the loudest line, and the
+                code sits in a chip you can see from across the room. Hides itself
+                once the code expires. */}
             {promoActive && (
               <a
                 href={TICKETS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 id="hero-promo"
-                className="hero-btn inline-flex flex-wrap items-center gap-x-3 gap-y-1 mb-6 px-4 py-2.5 rounded-none bg-white text-black border border-white/40 hover:bg-white/90 transition-colors"
+                className="hero-btn group block w-full max-w-md mb-6 p-5 rounded-none bg-white text-black border border-white/40 shadow-lg hover:bg-white/95 transition-colors"
               >
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-primary">
+                <span className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-primary mb-2">
                   <Tag size={12} />
-                  {PROMO.label} free
+                  Limited time · Ends {PROMO.expiresLabel}
                 </span>
-                <span className="text-sm font-semibold">
-                  Use code <span className="font-black tracking-wide">{PROMO.code}</span> at checkout through {PROMO.expiresLabel}
+                <span className="block text-2xl md:text-3xl font-black uppercase leading-none tracking-tight mb-3">
+                  Buy one ticket,
+                  <br />
+                  get one free
+                </span>
+                <span className="flex flex-wrap items-center gap-3">
+                  <span className="border-2 border-black px-3 py-1 text-sm font-black tracking-widest">
+                    {PROMO.code}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-sm font-bold">
+                    Buy Tickets
+                    <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+                  </span>
                 </span>
               </a>
             )}
@@ -167,7 +181,7 @@ export default function HomePage() {
                 className="hero-btn inline-flex items-center gap-2 px-8 py-4 rounded-none bg-primary text-white font-bold text-base hover:bg-primary/90 transition-all hover:scale-105 hover:shadow-[0_8px_30px_oklch(0.55_0.18_142/0.45)] active:scale-95"
               >
                 <Ticket size={18} />
-                Buy Tickets
+                {promoActive ? "Buy Tickets · 2 for 1" : "Buy Tickets"}
               </a>
               <Link
                 href="/vendors"

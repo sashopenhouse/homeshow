@@ -3,11 +3,10 @@
 import { useSyncExternalStore } from "react";
 
 // Kessler's limited-time buy-one-get-one code for 2027 admission, announced in
-// their Dec 10 2026 Christmas email and listed on the TicketSpice page as
-// "valid thru 12/25" with no year. Read here as Dec 25 2026 (expiry stored as
-// the following midnight US Eastern) because the show itself is April 2027, so
-// a 2027 expiry would outlast the event. The email's "12/25/2027" is almost
-// certainly a typo — confirm the year with Kessler.
+// their Dec 10 2026 Christmas email. The email read "offer expires on
+// 12/25/2027"; Katie Reilly confirmed with Kessler on Dec 11 2026 that the year
+// was a typo and the offer ends Dec 25 2026. Expiry is stored as the following
+// midnight US Eastern so the last day is inclusive.
 export const PROMO = {
   code: "HSBOGO",
   label: "Buy one, get one",
